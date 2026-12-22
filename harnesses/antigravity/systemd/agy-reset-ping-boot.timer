@@ -1,0 +1,9 @@
+[Unit]
+Description=Run Antigravity weekly quota check shortly after user manager startup
+
+[Timer]
+OnStartupSec=30s
+Unit=agy-reset-ping.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# Runtime state, caches, logs, locks
+.cache/
+*.log
+*.lock
+state-*.json
+
+# Secrets & local overrides
+.env
+.env.*
+*.pem
+*.key
+*oauth-token*
+*.local.service
+*.local.timer
+
+# Editor & OS noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+tmp/

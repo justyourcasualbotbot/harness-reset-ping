@@ -1,0 +1,10 @@
+[Unit]
+Description=Monitor Antigravity weekly quota reset and trigger minimal reset ping
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/scripts/agy_reset_ping.py --group gemini --max-interval-hours 12 --sync-buffer-seconds 20 --schedule
+StandardOutput=journal
+StandardError=journal
