@@ -1,10 +1,15 @@
 [Unit]
 Description=Monitor Antigravity weekly quota reset and trigger minimal reset ping
+# Note: network-online.target is best-effort in systemd --user; agy_reset_ping.py
+# retries automatically via --retry-minutes if boot occurs before networking is up.
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/python3 %h/scripts/agy_reset_ping.py --group gemini --max-interval-hours 12 --sync-buffer-seconds 20 --schedule
+TimeoutStartSec=420
+# Optional per-host overrides (e.g. AGY_RESET_PING_EXTRA_ARGS="--max-interval-hours 6 --model gemini-helium-low")
+EnvironmentFile=-%h/.config/agy-reset-ping/env
+ExecStart=/usr/bin/python3 %h/scripts/agy_reset_ping.py --group gemini --max-interval-hours 12 --sync-buffer-seconds 20 --schedule $AGY_RESET_PING_EXTRA_ARGS
 StandardOutput=journal
 StandardError=journal
